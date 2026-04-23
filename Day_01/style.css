@@ -1,0 +1,219 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    color: #555;
+}
+
+body{
+    background-color: #ffffff81;
+}
+
+#nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 10vh;
+    position: sticky;
+    top: 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 999;
+    background-color: #fff;
+}
+
+#nav-title{
+    margin-left: 1vw;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+#nav-icons{
+    display: flex;
+    gap: 1.3vw;
+    margin-right: 1vw;
+    justify-content: center;
+    align-items: center;
+}
+
+#nav-icons a{
+    text-decoration: none;
+    font-size: 19px;
+}
+
+#page-1{
+    height: 90vh;
+    width: 100%;
+    /* background-color: red; */
+    background-image: url(https://static.wixstatic.com/media/86cb94_6e23f9ddcef64433a7c1c9270e338c3a~mv2_d_6204_3531_s_4_2.jpg/v1/fill/w_1883,h_1000,al_t,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/86cb94_6e23f9ddcef64433a7c1c9270e338c3a~mv2_d_6204_3531_s_4_2.jpg);
+    background-size: cover;
+    background-position: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    gap: 2vw;
+}
+
+#page-1 h1{
+    font-size: 55px;
+    z-index: 99;
+    margin-top: 7vw;
+}
+
+#page-1 p{
+    margin-top: 0.5vw;
+    font-size: 30px;
+}
+
+#page-1 button{
+    border: none;
+    outline: none;
+    padding: 10px 18px;
+    background: transparent;
+    border: 1px solid white;
+    font-size: 19px;
+    cursor: pointer;
+    margin-top: 3vw;
+    border-radius: 3px;
+    transition: all ease 0.4s;
+}
+
+#page-1 button:hover{
+    background-color: #fff;
+    color: #555;
+}
+
+#page-2{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#page-2 h1{
+    margin-top: 4.1vw;
+    font-size: 55px;
+    text-align: center;
+}
+
+#page-2 #card-container{
+    display: flex;
+    width: 100%;
+    padding-left: 3vw;
+    padding-right: 3vw;
+    margin-top: 3vw;
+    justify-content: space-evenly;
+}
+
+#page-2 #card-container .card{
+    width: 27%;
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+    /* border: 1px solid red; */
+    border-radius: 50px;
+    padding: 2.3vw 1.9vw;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* smooth hover effect */
+
+}
+
+#page-2 #card-container .card img{
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+#page-2 #card-container .card h3{
+    text-align: center;
+}
+
+#page-2 #card-container .card p{
+    text-align: justify;
+}
+
+#page-2 #card-container .card:hover{
+    transform: translateY(-10px); /* thoda upar uth jaayega */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* shadow bhi deep ho jaayegi */
+}
+
+#page-3{
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#page-3 h1{
+    font-size: 55px;
+    margin-top: 4.1vw;
+}
+
+#page-3 form{
+    width: 60%;
+    max-width: 600px;
+    margin: 50px auto; /* center form */
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+    margin-top: 3.9vw;
+}
+
+#page-3 .form-inp {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+#page-3 form .form-inp label {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+#page-3 .form-inp input,
+#page-3 .form-inp textarea {
+    padding: 12px 15px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    resize: none; /* textarea resize disable */
+}
+
+#page-3 .form-inp input:focus,
+#page-3 .form-inp textarea:focus {
+    border-color: #0077ff;
+    box-shadow: 0 0 8px rgba(0, 119, 255, 0.3);
+}
+
+#page-3 form button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    outline: none;
+    background: #0077ff;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#page-3 form button:hover {
+    background: #005fd1;
+    transform: translateY(-2px);
+}
+
+body::-webkit-scrollbar{
+    display: none;
+}

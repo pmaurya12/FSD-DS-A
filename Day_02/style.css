@@ -1,0 +1,46 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f4f6f9;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 14px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+    border: 1px solid #000;
+    padding: 10px;
+    min-width: 100px;
+}
+
+th {
+    background: #f1f1f1;
+    font-weight: bold;
+}
+
+td.yellow {
+    background: #fff176;
+    /* yellow highlight */
+    font-weight: bold;
+}
+
+td.break,
+td.lunch {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-weight: bold;
+    font-size: 18px;
+    background: #f9f9f9;
+}

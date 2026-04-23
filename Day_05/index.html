@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Two-Input Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h2>Two-Input Calculator</h2>
+    <p class="lead">Enter two numbers and choose an operation below. Clear resets inputs.</p>
+
+    <div class="inputs">
+      <input id="a" type="text" inputmode="decimal" placeholder="First value (e.g. 12.5)" aria-label="First value">
+      <input id="b" type="text" inputmode="decimal" placeholder="Second value (e.g. 3)" aria-label="Second value">
+    </div>
+
+    <div class="ops" role="group" aria-label="Operations">
+      <button id="mul" class="op">*</button>
+      <button id="div" class="op">/</button>
+      <button id="add" class="op">+</button>
+      <button id="sub" class="op">-</button>
+      <button id="eq" class="eq">=</button>
+      <button id="clear" class="clear" style="grid-column:span 5;margin-top:6px">Clear</button>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div>
+        <div class="small">Result</div>
+        <div id="out" style="font-weight:700">—</div>
+      </div>
+      <div class="small" id="status">Ready</div>
+    </div>
+  </main>
+
+  <script>
+    (function(){
+      const aInput = document.getElementById('a');
+      const bInput = document.getElementById('b');
+      const out = document.getElementById('out');
+      const status = document.getElementById('status');
+
+      function parseVal(el){
+        const v = el.value.trim();
+        if(v === '') return null;
+        // Accept numbers like 12, -3.4, .5
+        const n = Number(v);
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function showResult(val){
+        out.textContent = val;
+        status.textContent = 'OK';
+      }
+
+      function showError(msg){
+        out.textContent = 'Error';
+        status.textContent = msg;
+      }
+
+      function compute(op){
+        const a = parseVal(aInput);
+        const b = parseVal(bInput);
+
+        if(a === null || b === null){
+          showError('Please enter both values');
+          return;
+        }
+        if(Number.isNaN(a) || Number.isNaN(b)){
+          showError('Invalid number');
+          return;
+        }
+
+        let res;
+        try{
+          switch(op){
+            case '*': res = a * b; break;
+            case '/':
+              if(b === 0){ showError('Division by zero'); return; }
+              res = a / b; break;
+            case '+': res = a + b; break;
+            case '-': res = a - b; break;
+            default: showError('Unknown op'); return;
+          }
+          // trim long floats
+          if(typeof res === 'number' && !Number.isInteger(res)){
+            res = parseFloat(res.toFixed(10));
+          }
+          showResult(res);
+        } catch(e){
+          showError('Computation error');
+        }
+      }
+
+      document.getElementById('mul').addEventListener('click', ()=>compute('*'));
+      document.getElementById('div').addEventListener('click', ()=>compute('/'));
+      document.getElementById('add').addEventListener('click', ()=>compute('+'));
+      document.getElementById('sub').addEventListener('click', ()=>compute('-'));
+      document.getElementById('eq').addEventListener('click', ()=>{
+        // If last op stored, use it; else default to addition
+        compute('+');
+      });
+
+      document.getElementById('clear').addEventListener('click', ()=>{
+        aInput.value = '';
+        bInput.value = '';
+        out.textContent = '—';
+        status.textContent = 'Ready';
+        aInput.focus();
+      });
+
+      // keyboard: Enter triggers '=' (compute +), Escape clears
+      document.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter'){
+          compute('+');
+        } else if(e.key === 'Escape'){
+          document.getElementById('clear').click();
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>

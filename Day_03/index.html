@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Personal portfolio showcasing projects, skills and contact info." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">PS</div>
+        <div>
+          <h1>Pratham Singla</h1>
+          <p>Full Stack Developer • Designer</p>
+        </div>
+      </div>
+
+      <nav>
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" href="#skills">Skills</a>
+        <a class="btn" href="#contact">Contact</a>
+        <a class="btn cta" href="#">Download CV</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Sidebar -->
+      <aside class="card">
+        <div class="profile">
+          <img class="avatar" src="C:\Users\pratham singla\Downloads\photo.png">
+          <div class="name">Pratham Singla</div>
+          <div class="role">Frontend Developer — React / CSS / UX</div>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item"><span class="pill">Email</span> <span style="margin-left:auto">pratham.22b1541202@abes.ac.in</span></div>
+          <div class="contact-item"><span class="pill">Phone</span> <span style="margin-left:auto">+91 9310963501</span></div>
+          <div class="contact-item"><span class="pill">Location</span> <span style="margin-left:auto">Delhi, India</span></div>
+          <div class="contact-item"><span class="pill">Website</span> <span style="margin-left:auto">yourwebsite.com</span></div>
+        </div>
+
+        <div class="skills">
+          <h3 style="margin:14px 0 8px">Skills</h3>
+          <div class="skill"><div>HTML</div><div class="bar" style="width:60%"><i style="width:90%;background:linear-gradient(90deg,var(--accent),var(--accent-2));"></i></div></div>
+          <div class="skill"><div>CSS</div><div class="bar" style="width:60%"><i style="width:85%;background:linear-gradient(90deg,#fca5a5,#60a5fa);"></i></div></div>
+          <div class="skill"><div>JavaScript</div><div class="bar" style="width:60%"><i style="width:78%;background:linear-gradient(90deg,#ffd166,#6ee7b7);"></i></div></div>
+          <div class="skill"><div>React</div><div class="bar" style="width:60%"><i style="width:74%;background:linear-gradient(90deg,#60a5fa,#a78bfa);"></i></div></div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:8px;justify-content:center">
+          <a class="btn" href="#contact">Hire Me</a>
+          <a class="btn" href="#projects">My Work</a>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <section class="content">
+        <div class="hero section">
+          <div class="hero-left">
+            <h2>Hi — I'm Your Pratham.</h2>
+            <p>I build clean, accessible and responsive websites. I focus on performance and delightful UI. Currently open to work and collaborations.</p>
+
+            <div class="actions">
+              <a class="btn cta" href="#contact">Work With Me</a>
+              <a class="btn" href="#projects">See Projects</a>
+            </div>
+          </div>
+
+          <div class="hero-right" style="text-align:right;color:var(--muted)">
+            <div style="font-weight:700;font-size:24px">3+</div>
+            <div style="font-size:13px">Years experience</div>
+
+            <div style="height:12px"></div>
+
+            <div style="font-weight:700;font-size:24px">12</div>
+            <div style="font-size:13px">Projects shipped</div>
+          </div>
+        </div>
+
+        <div id="projects" class="section">
+          <h3>Selected Projects</h3>
+          <div class="projects">
+            <article class="project">
+              <h4>Responsive Landing Page</h4>
+              <p>Landing page for a product with animations, mobile-first layout and accessible markup.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GSAP</span></div>
+            </article>
+
+            <article class="project">
+              <h4>To-Do App (MERN)</h4>
+              <p>CRUD app with auth, using Express, MongoDB and a React frontend. Focus on simplicity and UX.</p>
+              <div class="tags"><span class="tag">React</span><span class="tag">Node</span><span class="tag">MongoDB</span></div>
+            </article>
+
+            <article class="project">
+              <h4>Data Viz Dashboard</h4>
+              <p>Interactive charts and filters built to explore datasets quickly and performantly.</p>
+              <div class="tags"><span class="tag">D3</span><span class="tag">Chart.js</span><span class="tag">Python</span></div>
+            </article>
+
+          </div>
+        </div>
+
+        <div id="skills" class="section">
+          <h3>Experience & Education</h3>
+          <div class="timeline">
+            <div class="item"><div class="dot"></div><div><strong>Frontend Developer — Company A</strong><div class="job">2023 — Present • Built UI components and improved performance by optimizing assets</div></div></div>
+            <div class="item"><div class="dot"></div><div><strong>Intern — Company B</strong><div class="job">2022 — 2023 • Worked on feature development and bug fixes for customer dashboards</div></div></div>
+            
+          </div>
+        </div>
+
+        <div id="contact" class="section">
+          <h3>Contact</h3>
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks! I\'ll get back to you. (This is a demo form.)')">
+            <input type="text" placeholder="Your name" required>
+            <input type="email" placeholder="Your email" required>
+            <input type="text" placeholder="Subject">
+            <textarea placeholder="Message" required></textarea>
+            <button type="submit" class="btn cta" style="grid-column:1/-1;padding:12px;border-radius:10px">Send Message</button>
+          </form>
+        </div>
+
+        <footer>
+          © <span id="year"></span> Your Name — Built with ❤️ • <span style="color:var(--muted)">Made using a single-file template</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
